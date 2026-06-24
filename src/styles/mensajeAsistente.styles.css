@@ -1,0 +1,93 @@
+.mensaje-asistente * {
+    all: revert;
+    box-sizing: border-box;
+}
+
+.mensaje-asistente {
+    background-color: #2a2b32;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Markdown spacing */
+.mensaje-asistente p {
+    margin: 0.5rem 0;
+}
+
+.mensaje-asistente h1,
+.mensaje-asistente h2,
+.mensaje-asistente h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.mensaje-asistente ul,
+.mensaje-asistente ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.mensaje-asistente li {
+    list-style: disc;
+    margin: 0.25rem 0;
+}
+
+/* Code */
+.mensaje-asistente pre {
+    margin: 0.75rem 0;
+    padding: 0.75rem 1rem;
+    background: #f0f0f0;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.mensaje-asistente code {
+    background: #2a2b32;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+}
+
+/* Cursor */
+.cursor {
+    display: inline-block;
+    margin-left: 2px;
+    opacity: 0.8;
+    animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* ==========================
+   🔊 BOTÓN TEXT TO SPEECH
+========================== */
+
+.mensaje-asistente__tts {
+    margin-top: 10px;
+}
+
+.mensaje-asistente__tts-button {
+    border: none;
+    background-color: #444;
+    color: white;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.mensaje-asistente__tts-button:hover {
+    background-color: #5a5a5a;
+}
+
+.mensaje-asistente__tts-button:active {
+    transform: scale(0.98);
+}

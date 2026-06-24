@@ -1,0 +1,201 @@
+/* ========================= */
+/* 🎮 FUENTE ARCADE */
+/* ========================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&display=swap");
+
+/* ========================= */
+/* CONTENEDOR PRINCIPAL */
+/* ========================= */
+
+/* .main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: #00ffea;
+    font-family: 'Press Start 2P', cursive;
+} */
+
+/* ========================= */
+/* CONTENEDOR PRINCIPAL */
+/* ========================= */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* ✅ ya lo tenías */
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #00ffea;
+  font-family: "Press Start 2P", cursive;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.chat-header {
+  height: 60px;
+  background: #020617;
+  color: #00ffea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #00ffea;
+  padding: 0 16px;
+  box-shadow: 0 0 10px #00ffea;
+}
+
+.chat-header h2 {
+  font-size: 10px;
+  text-shadow: 0 0 5px #00ffea;
+}
+
+/* botón hamburguesa */
+
+.header_hamburger {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: #ff00ff;
+  filter: drop-shadow(0 0 5px #ff00ff);
+  transition: transform 0.2s ease;
+}
+
+.header_hamburger:hover {
+  transform: scale(1.2);
+}
+
+/* logout */
+
+.logout-btn {
+  background: transparent;
+  border: 2px solid #ff004c;
+  color: #ff004c;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 8px;
+  text-shadow: 0 0 5px #ff004c;
+  box-shadow: 0 0 8px #ff004c inset;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #ff004c;
+  color: #020617;
+  box-shadow: 0 0 12px #ff004c;
+}
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+
+.chat-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ========================= */
+/* SIDEBAR */
+/* ========================= */
+
+.sidebar {
+  width: 280px;
+  background: #020617;
+  height: 100%;
+  border-right: 2px solid #00ffea;
+  box-shadow: 0 0 15px #00ffea;
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.chat-content {
+  flex: 1;
+  height: 100%;
+  overflow: auto;
+  /* padding: 16px; */
+  background: linear-gradient(180deg, #020617, #0f172a);
+}
+
+/* Scroll estilo arcade */
+
+.chat-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-content::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+.chat-content::-webkit-scrollbar-thumb {
+  background: #00ffea;
+  box-shadow: 0 0 5px #00ffea;
+}
+
+/* ========================= */
+/* OVERLAY */
+/* ========================= */
+
+.overlay {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 999;
+}
+
+/* ========================= */
+/* 📱 MOBILE */
+/* ========================= */
+
+/* @media (max-width: 768px) {
+
+    .sidebar {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 75%;
+        height: calc(100% - 60px);
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .chat-content {
+        width: 100%;
+    }
+} */
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed; /* 👈 cambia a absolute */
+    top: 0; /* 👈 ya no necesita restarle los 60px del header */
+    left: -100%;
+    width: 75%;
+    height: 100%; /* 👈 ocupa el 100% del .chat-body */
+    z-index: 1000;
+    transition: left 0.3s ease;
+  }
+
+  .header_hamburger {
+    display: none; /* 👈 aseguramos que el botón hamburguesa se muestre en móvil */
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .chat-content {
+    width: 100%;
+  }
+}

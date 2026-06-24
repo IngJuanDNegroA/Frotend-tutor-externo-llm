@@ -1,0 +1,239 @@
+/* Contenedor principal */
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #2a2b32, #343541);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+
+/* Título */
+.register-container h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Formulario */
+.register-container form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 380px;
+    max-height: 85vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Scroll bonito */
+.register-container form::-webkit-scrollbar {
+    width: 6px;
+}
+
+.register-container form::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Inputs y selects */
+.register-container input,
+.register-container select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.register-container input:focus,
+.register-container select:focus {
+    outline: none;
+    border-color: #2a2b32;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* ========================= */
+/* 🔥 HOBBIES (MEJORADOS) */
+/* ========================= */
+
+.hobbies {
+    background: #f9fafb;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.hobbies p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 🔥 Contenedor tipo chips */
+.hobbies {
+    display: flex;
+    flex-direction: column;
+}
+
+.hobbies label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    margin: 3px;
+    border-radius: 20px;
+    background: #e5e7eb;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 🔥 ocultar checkbox */
+.hobbies input[type="checkbox"] {
+    display: none;
+}
+
+/* 🔥 hover */
+.hobbies label:hover {
+    background: #d1d5db;
+}
+
+/* 🔥 seleccionado */
+.hobbies label:has(input:checked) {
+    background: #2a2b32;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* 🔥 input otro hobby */
+.hobbies input[type="text"] {
+    margin-top: 8px;
+}
+
+/* ========================= */
+/* Botón */
+/* ========================= */
+
+.register-container button {
+    margin-top: 10px;
+    padding: 12px;
+    background: #2a2b32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.register-container button:hover {
+    background: #1f2025;
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal.success {
+    border-left: 6px solid #16a34a;
+}
+
+.modal.error {
+    border-left: 6px solid #ff0000;
+    color: rgb(255, 0, 0);
+}
+
+.modal button {
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    background: #2a2b32;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================= */
+/* 📱 RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 480px) {
+    .register-container {
+        padding: 10px;
+    }
+
+    .register-container form {
+        width: 100%;
+        padding: 20px;
+        max-height: 90vh;
+    }
+
+    .register-container h2 {
+        font-size: 22px;
+    }
+
+    .register-container input,
+    .register-container select {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .register-container button {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    /* hobbies en mobile */
+    .hobbies {
+        padding: 10px;
+    }
+
+    .hobbies label {
+        font-size: 12px;
+        padding: 5px 8px;
+    }
+
+    .modal {
+        width: 90%;
+    }
+}

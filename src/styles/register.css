@@ -1,0 +1,342 @@
+
+/* ========================= */
+/* FUENTES */
+/* ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500&family=Audiowide&display=swap');
+
+:root {
+    --primary: #8b1919;
+    --glow: #c22a2a;
+    --bg: #05070f;
+    --text: #e6f1ff;
+}
+
+/* ========================= */
+/* BASE */
+/* ========================= */
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    background: black;
+}
+
+/* ========================= */
+/* WARP EFFECT (LOGIN → REGISTER) */
+/* ========================= */
+
+.warp-in {
+    animation: warpIn 0.6s ease;
+}
+
+.warp-out {
+    animation: warpOut 0.6s ease;
+}
+
+@keyframes warpIn {
+    from { filter: blur(20px) brightness(2); transform: scale(1.2); }
+    to { filter: blur(0); transform: scale(1); }
+}
+
+@keyframes warpOut {
+    to { filter: blur(20px) brightness(2); transform: scale(1.2); opacity: 0; }
+}
+
+/* ========================= */
+/* CONTAINER */
+/* ========================= */
+
+.register-container {
+    height: 100vh;
+    width: 100vw;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background-image: url("/register.png");
+    background-size: cover;
+    background-position: center;
+}
+
+/* overlay cyber */
+.register-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 0;
+}
+
+/* ========================= */
+/* GRID FUTURISTA */
+/* ========================= */
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+    transform: perspective(600px) rotateX(60deg);
+
+    animation: gridMove 8s linear infinite;
+
+    z-index: 1;
+    opacity: 0.5;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 40px; }
+}
+
+/* ========================= */
+/* TITULO OS FUTURISTA */
+/* ========================= */
+
+.register-container h2 {
+    font-family: 'Audiowide';
+    font-size: 2.8rem;
+    margin-bottom: 1%;
+
+    color: #7df9ff;
+
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 25px #00eaff;
+
+    z-index: 3;
+}
+
+/* ========================= */
+/* MONITOR UI */
+/* ========================= */
+
+.register-container form {
+    width: 85%;
+    max-width: 900px;
+    max-height: 76vh;
+
+    overflow-y: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+
+    padding: 20px;
+
+    background: rgba(10,14,32,0.9);
+    border: 1px solid var(--primary);
+
+    border-radius: 10px;
+
+    z-index: 3;
+}
+
+/* scrollbar gamer */
+.register-container form::-webkit-scrollbar {
+    width: 6px;
+}
+.register-container form::-webkit-scrollbar-thumb {
+    background: var(--primary);
+}
+
+/* ========================= */
+/* INPUTS OS STYLE */
+/* ========================= */
+
+.register-container input,
+.register-container select {
+    padding: 10px;
+    border-radius: 6px;
+
+    border: 1px solid #1f2a44;
+
+    background: #020617;
+    color: var(--text);
+}
+
+/* ========================= */
+/* HOBBIES (MEJORADO GAMER) */
+/* ========================= */
+
+/* ========================= */
+/* 🧠 HOBBIES - HACK INTERACTIVO MEJORADO */
+/* ========================= */
+
+.hobbies {
+    grid-column: 1 / -1;
+
+    padding: 15px;
+
+    border: 1px solid #00eaff;
+    border-radius: 10px;
+
+    background: rgba(0,0,0,0.4);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hobbies p {
+    width: 100%;
+    color: #00eaff;
+    margin-bottom: 10px;
+    font-family: 'Orbitron';
+    letter-spacing: 1px;
+}
+
+/* LABEL BASE */
+.hobbies label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 12px;
+
+    background: #111827;
+    border: 1px solid #1f2a44;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    color: #e6f1ff;
+    font-size: 0.85rem;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* hover estilo scanner */
+.hobbies label:hover {
+    background: #1f2a44;
+    box-shadow: 0 0 10px #00eaff;
+    transform: translateY(-1px);
+}
+
+/* ocultar checkbox */
+.hobbies input[type="checkbox"] {
+    display: none;
+}
+
+/* ========================= */
+/* ✨ ESTADO SELECCIONADO (CLAVE) */
+/* ========================= */
+
+/* método moderno (recomendado) */
+.hobbies label:has(input:checked) {
+    background: linear-gradient(90deg, #00eaff, #00bcd4);
+    color: #000;
+
+    box-shadow:
+        0 0 10px #00eaff,
+        0 0 25px rgba(0, 234, 255, 0.6);
+
+    transform: scale(1.05);
+
+    border: 1px solid #00eaff;
+
+    animation: hackSelect 0.4s ease;
+}
+
+/* efecto “terminal hack confirm” */
+@keyframes hackSelect {
+    0% {
+        filter: brightness(2);
+        transform: scale(0.9);
+    }
+    50% {
+        filter: brightness(1.5);
+    }
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+/* efecto “scan line” al seleccionar */
+.hobbies label:has(input:checked)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(255,255,255,0.2) 50%,
+        transparent 100%
+    );
+
+    animation: scanMove 0.6s ease;
+}
+
+@keyframes scanMove {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+
+/* ========================= */
+/* BOTONES */
+/* ========================= */
+
+.register-container button {
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    cursor: pointer;
+
+    border-radius: 6px;
+}
+
+.register-container button:hover {
+    box-shadow: 0 0 15px var(--glow);
+}
+
+/* ========================= */
+/* LOADING HACKING TERMINAL */
+/* ========================= */
+
+.modal {
+    font-family: 'Orbitron';
+}
+
+.modal.success::before {
+    content: "ACCESS GRANTED";
+    color: #00ff99;
+}
+
+.modal.error::before {
+    content: "ACCESS DENIED";
+    color: #ff4d4d;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media (max-width: 768px) {
+    .register-container form {
+        grid-template-columns: 1fr;
+    }
+}
+.register-scroll {
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

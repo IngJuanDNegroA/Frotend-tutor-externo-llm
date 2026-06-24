@@ -1,0 +1,32 @@
+body {
+
+    margin: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: black;
+}
+
+.app-container {
+    height: calc(var(--vh) - var(--header-height, 0px));
+    display: flex;
+    flex-direction: column;
+}
+
+.aside__list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.aside__list::-webkit-scrollbar-track {
+    background: #202123;
+}
+
+.aside__list::-webkit-scrollbar-thumb {
+    background: #3a3b42;
+    border-radius: 4px;
+}
+
+.aside__list::-webkit-scrollbar-thumb:hover {
+    background: #4a4b54;
+}

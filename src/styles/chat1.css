@@ -1,0 +1,121 @@
+/* ========================= */
+/* CONTENEDOR PRINCIPAL */
+/* ========================= */
+
+.main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #343541;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.chat-header {
+    height: 60px;
+    background: #202123;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #2a2b32;
+    padding: 0 16px;
+}
+
+.chat-header h2 {
+    font-size: 16px;
+}
+
+/* botón hamburguesa */
+.header_hamburger {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+/* logout */
+.logout-btn {
+    background: #2a2b32;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #3a3b42;
+}
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+
+.chat-body {
+    display: flex;
+    flex: 1;
+    /* 🔥 importante */
+    overflow: hidden;
+}
+
+/* ========================= */
+/* SIDEBAR */
+/* ========================= */
+
+.sidebar {
+    width: 280px;
+    background: #1f2025;
+    height: 100%;
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.chat-content {
+    flex: 1;
+    height: 100%;
+    overflow: auto;
+}
+
+/* ========================= */
+/* OVERLAY */
+/* ========================= */
+
+.overlay {
+    position: fixed;
+    top: 60px;
+    /* debajo del header */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+/* ========================= */
+/* 📱 MOBILE */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 75%;
+        height: calc(100% - 60px);
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .chat-content {
+        width: 100%;
+    }
+}

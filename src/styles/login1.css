@@ -1,0 +1,87 @@
+/* Contenedor principal */
+.login-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #2a2b32, #343541);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Título */
+.login-container h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Formulario */
+.login-container form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Inputs */
+.login-container input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #2a2b32;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Botón */
+.login-container button {
+    padding: 12px;
+    background: #2a2b32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-container button:hover {
+    background: #2a2b32;
+}
+
+/* Error */
+.error {
+    margin-top: 15px;
+    color: #fee2e2;
+    background: #dc2626;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.login-link {
+    margin-top: 15px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.login-link a {
+    color: #a5b4fc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}

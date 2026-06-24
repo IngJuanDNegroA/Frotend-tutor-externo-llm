@@ -1,0 +1,149 @@
+.aside {
+  width: 260px;
+  background: #202123;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.aside__header {
+  padding: 10px;
+  font-weight: bold;
+}
+
+.aside__list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.aside__item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.aside__item:hover {
+  background: #2a2b32;
+}
+
+.aside__item.active {
+  background: #343541;
+}
+
+.aside__item-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.preview {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.aside__new {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #343541;
+  border: none;
+  padding: 12px 0;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.aside__empty {
+  padding: 20px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.icon_newmessage {
+  width: 24px;
+}
+
+/* =========================
+   BOTÓN HAMBURGUESA
+========================= */
+
+.aside__toggle {
+  display: none;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .aside__toggle {
+    display: flex;
+    position: fixed;
+    bottom: 70px;
+    left: 10px;
+    z-index: 1200;
+
+    background: #202123;
+    color: #ff00ff;
+
+    border: none;
+    border-radius: 50%;
+
+    width: 42px;
+    height: 42px;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+  }
+
+  .header_hamburger_mov {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    color: #ff00ff;
+    filter: drop-shadow(0 0 5px #ff00ff);
+    transition: transform 0.2s ease;
+  }
+
+  .header_hamburger_mov:hover {
+    transform: scale(1.2);
+  }
+
+  .aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 85%;
+    max-width: 320px;
+    height: 100vh;
+
+    transform: translateX(-100%);
+  }
+
+  .aside.open {
+    transform: translateX(0);
+  }
+
+  .aside__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+  }
+}

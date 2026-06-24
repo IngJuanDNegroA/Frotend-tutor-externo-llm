@@ -1,0 +1,105 @@
+.chatlive {
+  display: flex; /* 👈 faltaba esto */
+  flex-direction: column;
+  height: 100%; /* 👈 ocupa el 100% del .chat-content padre */
+  background: #343541;
+}
+/* MENSAJES */
+.chatlive__messages {
+  flex: 1; /* 👈 ocupa todo el espacio restante */
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  /* 👈 quita el height: 82vh — ese valor fijo era el que descuadraba todo */
+}
+
+.chatlive__messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatlive__messages::-webkit-scrollbar-track {
+    background: #202123;
+}
+
+.chatlive__messages::-webkit-scrollbar-thumb {
+    background: #3a3b42;
+    border-radius: 4px;
+}
+
+.chatlive__messages::-webkit-scrollbar-thumb:hover {
+    background: #4a4b54;
+}
+
+/* MENSAJE BASE */
+.chatlive__message {
+  max-width: 60%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* USER (derecha) */
+.chatlive__message--user {
+  align-self: flex-end;
+  background: #10a37f;
+  color: white;
+}
+
+/* BOT (izquierda) */
+.chatlive__message--bot {
+  align-self: flex-start;
+  background: #444654;
+  color: white;
+}
+
+/* INPUT */
+.chatlive__input {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #555;
+  gap: 10px;
+}
+
+.chatlive__input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #40414f;
+  color: white;
+}
+
+.chatlive__input button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #10a37f;
+  color: white;
+  cursor: pointer;
+}
+
+.chatlive__download {
+  position: fixed;
+  bottom: 80px;
+  right: 25px;
+  z-index: 10;
+  background: transparent;
+  border: 1px solid #10a37f;
+  color: #10a37f;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.chatlive__download:hover {
+  background: #10a37f;
+  color: #fff;
+}
+
+

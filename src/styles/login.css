@@ -1,0 +1,450 @@
+/* FUENTES */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;500&family=Audiowide&display=swap");
+
+:root {
+  --primary: #8b1919;
+  --glow: #c22a2a;
+  --bg: #05070f;
+  --text: #e6f1ff;
+}
+
+/* BASE */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: black;
+  overflow: hidden;
+}
+
+/* ========================= */
+/* 🎮 START SCREEN */
+/* ========================= */
+
+.start-screen {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  cursor: pointer;
+}
+
+.press-start {
+  font-family: "Orbitron";
+  color: white;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* ========================= */
+/* CONTENEDOR */
+/* ========================= */
+
+.login-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+
+  /* 🔥 IMAGEN DE FONDO */
+  background-image: url("/login.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ========================= */
+/* GRID TRON */
+/* ========================= */
+
+.grid-bg {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(0, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
+
+  background-size: 40px 40px;
+
+  transform: perspective(600px) rotateX(60deg);
+  animation: gridMove 8s linear infinite;
+
+  z-index: 0;
+}
+
+@keyframes gridMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 40px;
+  }
+}
+
+/* ========================= */
+/* LOGO */
+/* ========================= */
+
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 260px;
+  height: 80px;
+  background-image: url("https://planestic.udistrital.edu.co/sites/default/files/images/LOGOS/LOGO-UD-BLANCO-13-13.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* ========================= */
+/* SABITO */
+/* ========================= */
+
+.sabito-character {
+  position: absolute;
+  bottom: 0;
+  width: 500px;
+  height: 280px;
+  background-image: url("/src/styles/sabito.gif");
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: sabitoWalk 18s linear infinite;
+  z-index: 1;
+}
+
+@keyframes sabitoWalk {
+  0% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+/* ========================= */
+/* TITULOS */
+/* ========================= */
+
+/* ========================= */
+/* 🎮 TITULO NEON tutorIA */
+/* ========================= */
+
+.main-title {
+  font-family: "Audiowide", sans-serif;
+  font-size: 5.8rem;
+  margin-bottom: 8px;
+
+  color: #610522; /* 🔥 color neón claro (cyan eléctrico) */
+
+  text-align: center;
+  letter-spacing: 2px;
+
+  /* ✨ efecto neón real */
+  text-shadow:
+    0 0 5px #7df9ff,
+    0 0 10px #7df9ff,
+    0 0 20px #00eaff,
+    0 0 40px #00eaff,
+    0 0 80px #00eaff;
+
+  /* 💡 ligera animación */
+  animation: neonFlicker 2.5s infinite alternate;
+}
+
+/* ✨ animación tipo neón (muy sutil, no molesta) */
+@keyframes neonFlicker {
+  0% {
+    opacity: 1;
+    text-shadow:
+      0 0 5px #7df9ff,
+      0 0 10px #7df9ff,
+      0 0 20px #00eaff,
+      0 0 40px #00eaff;
+  }
+
+  50% {
+    opacity: 0.9;
+    text-shadow:
+      0 0 3px #7df9ff,
+      0 0 8px #00eaff,
+      0 0 18px #00eaff;
+  }
+
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px #7df9ff,
+      0 0 12px #7df9ff,
+      0 0 25px #00eaff,
+      0 0 50px #00eaff;
+  }
+}
+
+/* ========================= */
+/* TITULO LOGIN CORREGIDO */
+/* ========================= */
+
+.login-container h2 {
+  font-family: "Orbitron";
+  font-size: 2rem;
+  margin-bottom: 30px;
+
+  text-align: center; /* 🔥 centra el texto */
+  display: inline-block; /* 🔥 evita expansión completa */
+  align-self: center; /* 🔥 centra dentro del flex */
+
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid var(--primary);
+
+  animation:
+    typing 2.5s steps(20, end) forwards,
+    blink 0.7s infinite;
+}
+
+/* 👇 CLAVE: ya no usamos width 100% */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 12ch;
+  } /* 🔥 controla longitud exacta del texto */
+}
+
+/* ========================= */
+/* FORM */
+/* ========================= */
+
+.login-container form {
+  background: rgba(10, 14, 32, 0.9);
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 2;
+}
+
+/* INPUTS */
+
+.login-container input {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #1f2a44;
+  background: #020617;
+  color: white;
+}
+
+/* BOTÓN */
+
+.login-container button {
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  box-shadow: 0 0 15px var(--glow);
+}
+
+/* ========================= */
+/* LOADING */
+/* ========================= */
+
+.loading::after {
+  content: "CARGANDO...";
+  position: absolute;
+  bottom: 40px;
+  font-family: "Orbitron";
+  color: var(--glow);
+}
+
+/* ========================= */
+/* TRANSICIÓN */
+/* ========================= */
+
+.transition-out {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+/* ERROR */
+
+.error {
+  background: #ff4d4d;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+/* LINK */
+
+.login-link a {
+  color: #00ffaa;
+}
+
+.login-container > * {
+  position: relative;
+  z-index: 2;
+}
+.login-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.159);
+  z-index: 1;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .login-container {
+    min-height: 100dvh;
+    padding: 80px 20px 40px;
+
+    justify-content: flex-start;
+  }
+
+  /* =========================
+       LOGO UD
+    ========================= */
+
+  .login-container::before {
+    width: 180px;
+    height: 60px;
+
+    top: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+  }
+
+  /* =========================
+       TITULO tutorIA
+    ========================= */
+
+  .main-title {
+    font-size: 3.2rem;
+
+    margin-top: 80px;
+    margin-bottom: 10px;
+
+    line-height: 1;
+  }
+
+  /* =========================
+       SUBTITULO
+    ========================= */
+
+  .login-container h2 {
+    font-size: 1.2rem;
+
+    margin-bottom: 20px;
+  }
+
+  /* =========================
+       FORM
+    ========================= */
+
+  .login-container form {
+    width: 100%;
+    max-width: 350px;
+
+    padding: 20px;
+
+    gap: 12px;
+  }
+
+  /* =========================
+       INPUTS
+    ========================= */
+
+  .login-container input {
+    font-size: 16px; /* evita zoom iOS */
+
+    padding: 14px 12px;
+  }
+
+  /* =========================
+       BOTON
+    ========================= */
+
+  .login-container button {
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  /* =========================
+       SABITO
+    ========================= */
+
+  .sabito-character {
+    width: 240px;
+    height: 140px;
+
+    opacity: 0.7;
+
+    bottom: 10px;
+  }
+
+  /* =========================
+       GRID
+    ========================= */
+
+  .grid-bg {
+    background-size: 25px 25px;
+  }
+
+  /* =========================
+       LINK REGISTER
+    ========================= */
+
+  .login-link {
+    text-align: center;
+
+    padding: 0 20px;
+
+    font-size: 0.95rem;
+  }
+
+  /* =========================
+       START SCREEN
+    ========================= */
+
+  .press-start {
+    font-size: 1.2rem;
+
+    text-align: center;
+
+    padding: 20px;
+  }
+}
